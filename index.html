@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>
+/* Paste your app address between the quotes. It ends in /exec */
+var APP = 'https://script.google.com/a/macros/wfu.edu/s/AKfycbwAv_JmnP27-5iyS4jfQJpqL_UHOUrsxT2lvLwiDmlmotPmB1V2kYuQxuwcIM07AEoI/exec';
+
+/* Opened from the home screen icon or a scanned label: go straight to the app. */
+var READY = /^https:\/\/script\.google\.com\/.+\/exec$/.test(APP);
+var q = new URLSearchParams(location.search), r = q.get('r') || '';
+if (!/^[a-z]+(-\d+)?(-[a-z]\d*)?$/.test(r)) r = '';
+var TO = APP + (r ? '?r=' + r : '');
+if (READY && (r || q.has('open') || matchMedia('(display-mode: standalone)').matches || navigator.standalone)) location.replace(TO);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axolotl Colony</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#fcb400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-apple-180.png">
+<style>
+body{margin:0;min-height:100vh;background:#fcb400;color:#1d1f25;font:17px/1.5 -apple-system,Roboto,"Segoe UI",sans-serif;display:grid;place-items:center;text-align:center}
+main{padding:32px 24px;max-width:380px}img{width:200px;height:200px}h1{font-size:30px;margin:18px 0 6px}p{margin:0 0 16px}
+a,button{display:block;width:100%;box-sizing:border-box;font:600 17px/1 inherit;font-family:inherit;padding:16px;border:0;border-radius:4px;margin-top:12px;text-decoration:none;cursor:pointer;background:#1d1f25;color:#fff}button{background:#fff;color:#1d1f25}[hidden]{display:none}
+</style></head><body><main>
+<img src="icon-512.png" alt="Currie Lab, Wake Forest University"><h1>Axolotl Colony</h1>
+<p id="msg">Add this to your home screen, then open it like any other app.</p>
+<button id="add" hidden>Add to home screen</button><a id="go">Open the app</a>
+<p id="how" style="margin-top:20px">On Android, open Chrome's menu and choose <b>Add to Home screen</b>. On iPhone, use Safari's Share button.</p>
+</main><script>
+var $ = function (i) { return document.getElementById(i); }, ask;
+if (READY) $('go').href = TO; else { $('go').hidden = true; $('msg').textContent = 'Setup is not finished: the app address still needs to be added to index.html.'; }
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; $('add').hidden = !READY; $('how').hidden = READY; });
+$('add').onclick = function () { if (ask) { ask.prompt(); ask = null; $('add').hidden = true; } };
+</script></body></html>
